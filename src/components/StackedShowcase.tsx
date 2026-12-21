@@ -77,7 +77,7 @@ export function StackedShowcase() {
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 relative flex justify-center lg:justify-start items-end order-2 lg:order-1"
           >
-            <div className="relative w-[290px] sm:w-[340px] lg:w-[390px]">
+            <div className="relative w-[240px] sm:w-[330px] lg:w-[390px]">
               {/* Speech Bubble */}
               <motion.div
                 initial={prefersReduced ? { opacity: 1 } : { opacity: 0, scale: 0.85 }}

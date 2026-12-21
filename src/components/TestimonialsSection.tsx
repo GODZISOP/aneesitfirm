@@ -378,7 +378,7 @@ export function TestimonialsSection() {
               onPointerLeave={() => {
                 dragRef.current.active = false;
               }}
-              className="relative w-full max-w-[490px] aspect-square cursor-grab active:cursor-grabbing select-none touch-pan-y"
+              className="relative w-full max-w-[320px] sm:max-w-[430px] lg:max-w-[490px] aspect-square cursor-grab active:cursor-grabbing select-none touch-pan-y"
             >
               <canvas
                 ref={canvasRef}
@@ -405,7 +405,7 @@ export function TestimonialsSection() {
                         ? "0 0 24px rgba(200,30,30,0.45)"
                         : "0 4px 12px rgba(22,22,21,0.12)",
                     }}
-                    className={`absolute top-0 left-0 w-12 h-12 sm:w-14 sm:h-14 rounded-full border-[3px] overflow-hidden cursor-pointer transition-opacity duration-200 bg-white ${
+                    className={`absolute top-0 left-0 w-10 h-10 sm:w-12 sm:h-12 lg:w-14 lg:h-14 rounded-full border-[2.5px] sm:border-[3px] overflow-hidden cursor-pointer transition-opacity duration-200 bg-white ${
                       isSelected ? "ring-4 ring-[#C81E1E]/25" : ""
                     }`}
                   >

@@ -59,7 +59,7 @@ export function PreloaderHero() {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 pt-24 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6 text-white"
+        className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 pt-24 sm:pt-28 pb-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-white"
       >
         <div className="max-w-xl space-y-4">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-mono uppercase tracking-widest">
@@ -90,20 +90,20 @@ export function PreloaderHero() {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-4 sm:gap-6 bg-[#161615]/60 backdrop-blur-md border border-white/15 rounded-2xl px-5 py-4">
+        <div className="grid grid-cols-3 gap-3 sm:gap-6 bg-[#161615]/60 backdrop-blur-md border border-white/15 rounded-2xl px-3.5 sm:px-5 py-3.5 sm:py-4 self-start lg:self-auto w-full sm:w-auto">
           <div>
-            <div className="text-xl sm:text-2xl font-bold tracking-tight">300+</div>
-            <div className="text-[11px] text-white/70 font-mono uppercase">USA Stores</div>
+            <div className="text-lg sm:text-2xl font-bold tracking-tight">300+</div>
+            <div className="text-[10px] sm:text-[11px] text-white/70 font-mono uppercase">USA Stores</div>
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-bold tracking-tight text-[#ff5a5a]">
+            <div className="text-lg sm:text-2xl font-bold tracking-tight text-[#ff5a5a]">
               98.2%
             </div>
-            <div className="text-[11px] text-white/70 font-mono uppercase">Retention</div>
+            <div className="text-[10px] sm:text-[11px] text-white/70 font-mono uppercase">Retention</div>
           </div>
           <div>
-            <div className="text-xl sm:text-2xl font-bold tracking-tight">+345%</div>
-            <div className="text-[11px] text-white/70 font-mono uppercase">Rev Growth</div>
+            <div className="text-lg sm:text-2xl font-bold tracking-tight">+345%</div>
+            <div className="text-[10px] sm:text-[11px] text-white/70 font-mono uppercase">Rev Growth</div>
           </div>
         </div>
       </motion.div>

@@ -169,7 +169,7 @@ export function CinematicHero({ className }: CinematicHeroProps) {
 
           {/* RIGHT COLUMN: Larger Clean iPhone Mockup with Live Contact Form */}
           <div className="lg:col-span-6 flex items-center justify-center lg:justify-end">
-            <div className="relative w-[320px] sm:w-[360px] h-[630px] sm:h-[665px] rounded-[3.2rem] bg-[#111] p-[8px] shadow-[0_36px_80px_rgba(0,0,0,0.85)] ring-2 ring-[#52525B]">
+            <div className="relative w-full max-w-[330px] sm:max-w-[360px] min-h-[600px] sm:h-[665px] rounded-[2.8rem] sm:rounded-[3.2rem] bg-[#111] p-[7px] sm:p-[8px] shadow-[0_36px_80px_rgba(0,0,0,0.85)] ring-2 ring-[#52525B]">
               <div className="relative w-full h-full bg-[#110909] rounded-[2.7rem] overflow-hidden text-white flex flex-col justify-between pt-12 px-4 sm:px-5 pb-6">
                 {/* Dynamic Island */}
                 <div className="absolute top-[8px] left-1/2 -translate-x-1/2 w-[108px] h-[28px] bg-black rounded-full z-20 flex items-center justify-end px-3.5">

@@ -92,7 +92,7 @@ export function AboutFounderSection() {
             transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 flex justify-center"
           >
-            <div className="relative w-full max-w-[400px] sm:max-w-[440px] aspect-[4/4.6] rounded-b-[220px] rounded-t-2xl bg-gradient-to-b from-[#FDECEC] via-[#FAF6F6] to-[#F5E6E6] border border-[#C81E1E]/15 overflow-hidden flex items-end justify-center shadow-sm">
+            <div className="relative w-full max-w-[300px] sm:max-w-[390px] lg:max-w-[440px] aspect-[4/4.6] rounded-b-[220px] rounded-t-2xl bg-gradient-to-b from-[#FDECEC] via-[#FAF6F6] to-[#F5E6E6] border border-[#C81E1E]/15 overflow-hidden flex items-end justify-center shadow-sm">
               {/* Subtle Crimson Arch Ring */}
               <div className="absolute inset-x-6 bottom-6 top-8 rounded-b-[200px] border border-[#C81E1E]/20 pointer-events-none" />
               <img
