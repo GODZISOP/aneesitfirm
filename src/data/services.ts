@@ -1,4 +1,4 @@
-﻿export type ServiceCategory =
+export type ServiceCategory =
   | "Amazon Growth"
   | "Banking & Wallets"
   | "US LLC Formation"
@@ -15,6 +15,20 @@ export interface ServicePackage {
   badge?: string;
   summary: string;
   items: string[];
+  href?: string;
+  ctaLabel?: string;
+}
+
+export interface ServiceFaq {
+  q: string;
+  a: string;
+}
+
+export interface SupportedCountry {
+  flag: string;
+  name: string;
+  doc: string;
+  tag?: string;
 }
 
 export interface ServiceItem {
@@ -32,6 +46,8 @@ export interface ServiceItem {
   process: ServiceStep[];
   packages?: ServicePackage[];
   deliverables: string[];
+  faqs?: ServiceFaq[];
+  countries?: SupportedCountry[];
 }
 
 export const BRAND = {
@@ -57,11 +73,11 @@ export const SERVICES: ServiceItem[] = [
     badge: "Zero Rejection Setup",
     tagline: "Verified Amazon Seller Central Account Creation & Identity Compliance",
     description:
-      "We create and verify your Amazon Seller Central account safely from start to finishâ€”auditing your ID (CNIC/Passport for Pakistan, Aadhaar/Passport for India, National ID globally), utility bill, bank statement, and tax interview for zero-rejection approval.",
+      "We create and verify your Amazon Seller Central account safely from start to finish—auditing your ID (CNIC/Passport for Pakistan, Aadhaar/Passport for India, National ID globally), utility bill, bank statement, and tax interview for zero-rejection approval.",
     image: "/images/srv-account.jpg",
     metrics: [
       { label: "Approval Rate", value: "99.4%" },
-      { label: "Setup Window", value: "3â€“5 Days" },
+      { label: "Setup Window", value: "3-5 Days" },
       { label: "Markets", value: "US / UK / EU" },
     ],
     highlights: [
@@ -116,6 +132,59 @@ export const SERVICES: ServiceItem[] = [
       "Weekly sales, ROI & inventory replenishment sheets",
       "Dedicated 1-on-1 Amazon Wholesale specialist",
     ],
+    packages: [
+      {
+        name: "Phase 01 — Business Setup & Brand Approvals",
+        badge: "Phase 1 · Setup",
+        summary: "We help you connect with brands and suppliers, check profitable products, and place your first inventory order.",
+        items: [
+          "Brand applications & LOA approvals",
+          "Trusted supplier account setup",
+          "Profitable product research & margin checks",
+          "First wholesale inventory purchase",
+        ],
+      },
+      {
+        name: "Phase 02 — Store Launch & FBA Shipments",
+        badge: "Phase 2 · Launch",
+        summary: "We prepare your products for Amazon, manage shipments, and get your inventory ready for live Buy Box sales.",
+        items: [
+          "Send-to-Amazon (STA) shipment plans",
+          "Product FNSKU labels & packaging",
+          "Prep center coordination",
+          "First inventory sent to Amazon FBA",
+        ],
+      },
+      {
+        name: "Phase 03 — Ongoing Store Management (Profit Share)",
+        badge: "Phase 3 · Profit Share",
+        summary: "Once your store starts making sales, we manage daily operations through a profit-sharing model instead of a fixed monthly fee.",
+        items: [
+          "Daily Buy Box & price updates",
+          "Inventory & stock-level management",
+          "Regular profitable stock purchases",
+          "Monthly sales & profit reports",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "How does your Amazon Wholesale management service work?",
+        a: "We manage your store end-to-end across 3 phases: brand approvals & product buying, prep-center & FBA shipment management, and daily Seller Central operations.",
+      },
+      {
+        q: "What is included in brand purchasing?",
+        a: "We apply for direct brand approvals, vet authorized wholesale distributors, verify ROI/profit margins, and purchase genuine stock with real invoices.",
+      },
+      {
+        q: "How do you manage FBA shipments?",
+        a: "We create Send-to-Amazon (STA) shipping plans, send product labels to US prep centers, coordinate packing, and track shipments until received by Amazon.",
+      },
+      {
+        q: "How does the profit-sharing model work?",
+        a: "After Phase 1 & 2 business setup and launch, Phase 3 runs on a transparent profit-share model—aligning our team directly with your store's net profit.",
+      },
+    ],
   },
   {
     slug: "amazon-private-label",
@@ -126,10 +195,10 @@ export const SERVICES: ServiceItem[] = [
     badge: "Brand Building",
     tagline: "Launch & Scale Your Own Private Label Brand on Amazon",
     description:
-      "From winning product research and manufacturer sourcing to custom packaging, photography, A+ Content, and aggressive PPC launchâ€”we build your proprietary Amazon brand from concept to category leader.",
+      "From winning product research and manufacturer sourcing to custom packaging, photography, A+ Content, and aggressive PPC launch—we build your proprietary Amazon brand from concept to category leader.",
     image: "/images/srv-growth.jpg",
     metrics: [
-      { label: "Launch Time", value: "2â€“4 Wks" },
+      { label: "Launch Time", value: "2-4 Wks" },
       { label: "Avg Revenue Lift", value: "+345%" },
       { label: "Support", value: "24/7" },
     ],
@@ -164,7 +233,7 @@ export const SERVICES: ServiceItem[] = [
       "Transform your Amazon product detail page with custom editorial graphics, comparison charts, brand story modules, and persuasive copywriting engineered to increase conversion rates.",
     image: "/images/srv-growth.jpg",
     metrics: [
-      { label: "CVR Lift", value: "+18â€“32%" },
+      { label: "CVR Lift", value: "+18-32%" },
       { label: "Modules", value: "Full Set" },
       { label: "Upload", value: "Included" },
     ],
@@ -195,7 +264,7 @@ export const SERVICES: ServiceItem[] = [
     badge: "ACoS Optimization",
     tagline: "Data-Driven Amazon PPC Campaigns That Lower ACoS & Boost Organic Rank",
     description:
-      "We structure, launch, and daily-optimize Sponsored Products, Sponsored Brands, and Sponsored Display campaignsâ€”cutting wasted ad spend while accelerating sales velocity.",
+      "We structure, launch, and daily-optimize Sponsored Products, Sponsored Brands, and Sponsored Display campaigns—cutting wasted ad spend while accelerating sales velocity.",
     image: "/images/srv-growth.jpg",
     metrics: [
       { label: "Focus", value: "Low ACoS" },
@@ -260,15 +329,15 @@ export const SERVICES: ServiceItem[] = [
     title: "Payoneer Setup",
     shortTitle: "Payoneer Wallet",
     category: "Banking & Wallets",
-    badge: "450+ Setups Â· 99% Approval",
+    badge: "450+ Setups · 99% Approval",
     tagline: "Flawless Payoneer Business Account Opening & Amazon Payout Verification",
     description:
       "Opening a Payoneer account incorrectly is the #1 cause of frozen Amazon funds. We audit your LLC, IDs, and utility bills before applying to unlock multi-currency receiving accounts with lowest conversion fees.",
-    image: "/images/srv-banking.jpg",
+    image: "/images/payoneer-card.webp",
     metrics: [
       { label: "Success Rate", value: "99%" },
       { label: "Setups", value: "450+" },
-      { label: "Turnaround", value: "24â€“48h" },
+      { label: "Turnaround", value: "24-48h" },
     ],
     highlights: [
       "Pre-submission LLC, ID & address compliance audit",
@@ -296,8 +365,8 @@ export const SERVICES: ServiceItem[] = [
     badge: "Mid-Market FX",
     tagline: "Verified Wise Business Account for Global Wires & Amazon Payouts",
     description:
-      "Receive USD, GBP, and EUR bank details that match Amazon Seller Central requirements, and transfer funds at real mid-market exchange rates without losing 3â€“5% to traditional banks.",
-    image: "/images/srv-banking.jpg",
+      "Receive USD, GBP, and EUR bank details that match Amazon Seller Central requirements, and transfer funds at real mid-market exchange rates without losing 3-5% to traditional banks.",
+    image: "/images/srv-wise.jpg",
     metrics: [
       { label: "FX Rate", value: "Mid-Market" },
       { label: "Currencies", value: "40+" },
@@ -330,7 +399,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Global Airwallex Business Accounts & Unlimited Virtual Visa Cards",
     description:
       "Open local receiving accounts in 11+ currencies instantly. Receive Amazon payouts without forced conversions and issue unlimited virtual Visa cards for inventory and ad spend with zero FX fees.",
-    image: "/images/srv-banking.jpg",
+    image: "/images/airwallex-card.webp",
     metrics: [
       { label: "Sellers Verified", value: "100+" },
       { label: "Local Accounts", value: "11+" },
@@ -363,7 +432,7 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Verified US Stripe Account Setup for E-Commerce & Brand Stores",
     description:
       "Accept global credit card, Apple Pay, and local payment methods seamlessly on Shopify, WooCommerce, or custom storefronts with full US compliance and 2-day automated payouts.",
-    image: "/images/srv-banking.jpg",
+    image: "/images/stripe-hero.webp",
     metrics: [
       { label: "Payout Speed", value: "2 Days" },
       { label: "Compliance", value: "100%" },
@@ -395,8 +464,8 @@ export const SERVICES: ServiceItem[] = [
     badge: "Tier-1 Physical US Bank",
     tagline: "Remote US Chase Business Banking for High-Volume Amazon Sellers",
     description:
-      "Secure tier-1 physical US banking with Chase remotelyâ€”no rolling reserves, high-limit global wire transfers, Chase Ink Business cards, and Ultimate Rewards on inventory & ad spend.",
-    image: "/images/srv-banking.jpg",
+      "Secure tier-1 physical US banking with Chase remotely—no rolling reserves, high-limit global wire transfers, Chase Ink Business cards, and Ultimate Rewards on inventory & ad spend.",
+    image: "/images/chase-hand.webp",
     metrics: [
       { label: "Active Sellers", value: "100+" },
       { label: "Travel Needed", value: "0% Remote" },
@@ -429,11 +498,11 @@ export const SERVICES: ServiceItem[] = [
     tagline: "Remote US Bank of America Business Advantage Account Setup",
     description:
       "Establish a top-tier physical Bank of America business account remotely to store USD payouts safely, send instant supplier wires/ACH, and unlock corporate Visa/Mastercard credit lines.",
-    image: "/images/srv-banking.jpg",
+    image: "/images/boa-hand.webp",
     metrics: [
       { label: "Active Sellers", value: "100+" },
       { label: "Travel Needed", value: "0% Remote" },
-      { label: "Rating", value: "5.0 â˜…" },
+      { label: "Rating", value: "5.0 ★" },
     ],
     highlights: [
       "Tier-1 physical US bank credibility with Amazon",
@@ -459,32 +528,92 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "US LLC Overview",
     category: "US LLC Formation",
     badge: "All US States",
-    tagline: "100% Online US LLC Formation for Global Non-Resident Amazon Sellers",
+    tagline: "Complete US Company Setup for Non-Residents & Global Amazon Sellers",
     description:
-      "Register your US LLC from anywhere in the worldâ€”complete with state filing, 1-year registered agent, commercial US address, IRS EIN tax ID, Operating Agreement, FinCEN BOI filing, and US bank support.",
+      "Register your US LLC 100% online from anywhere—complete with state filing, registered agent, US address, IRS EIN tax number, FinCEN BOI filing, and business bank setup for Amazon Wholesale and Stripe.",
     image: "/images/srv-llc.jpg",
     metrics: [
       { label: "State Tax", value: "0%" },
-      { label: "Approval", value: "2â€“5 Days" },
+      { label: "Approval", value: "2–5 Days" },
       { label: "EIN Filing", value: "Included" },
     ],
     highlights: [
-      "Wyoming, Florida & Texas specialized packages",
-      "IRS Federal EIN for non-residents (no SSN needed)",
-      "1-year Registered Agent & commercial US address",
-      "FinCEN BOI & Operating Agreement included",
+      "100% Non-Resident Remote Setup — no US visa, travel, or SSN required; form purely with your passport",
+      "US Business Banking & Stripe Ready — guaranteed support for Mercury, Relay, Wise, Chase & Stripe",
+      "Amazon US Seller Central Compliant — US physical address, EIN & documentation to pass verification",
+      "Mandatory FinCEN BOI Included — Beneficial Ownership Information filed with the US Treasury at no extra cost",
     ],
     process: [
-      { step: "01", title: "State Selection & Name Check", detail: "Pick Wyoming, Florida, or Texas and clear company name availability." },
-      { step: "02", title: "Articles of Organization", detail: "File official formation documents with the Secretary of State." },
-      { step: "03", title: "IRS EIN & BOI Filing", detail: "Obtain your Federal EIN tax ID and complete mandatory FinCEN BOI filing." },
-      { step: "04", title: "Banking & Amazon Ready", detail: "Deliver stamped docs, Operating Agreement, and bank onboarding." },
+      { step: "01", title: "State & Name Selection", detail: "Pick your ideal state (Wyoming, Florida, or Texas) and provide company name options with passport copy." },
+      { step: "02", title: "Secretary of State Approval", detail: "We file your Articles of Organization with registered agent appointment and commercial US address." },
+      { step: "03", title: "IRS Federal EIN Issuance", detail: "We submit Form SS-4 directly to the IRS to assign your official Employer Identification Number without SSN." },
+      { step: "04", title: "Bank Account & Amazon Launch", detail: "We guide your application for US business bank accounts (Mercury/Relay/Wise/Chase) and connect to Seller Central." },
+    ],
+    packages: [
+      {
+        name: "Wyoming LLC — #1 Choice for Non-Residents",
+        badge: "Most Popular · Turnkey Setup",
+        summary: "Top privacy, anonymous member protection, $0 state income tax, and the lowest ongoing annual report fees in the nation.",
+        items: [
+          "Strong Privacy & Anonymity",
+          "Low Annual Report Fees",
+          "0% State Income Tax",
+          "Fastest Approval Timeline (2–4 Days)",
+        ],
+        href: "/services/wyoming-llc",
+        ctaLabel: "View Full Wyoming LLC Details",
+      },
+      {
+        name: "Florida LLC — East Coast E-Commerce Gateway",
+        badge: "Best Value · Turnkey Setup",
+        summary: "Ideal for sellers importing cargo through East Coast ports. Direct Sunbiz electronic processing and $0 personal state income tax.",
+        items: [
+          "State Filing Fee Included",
+          "0% Personal Income Tax",
+          "Direct Sunbiz Electronic Filing",
+          "Prime Amazon East Coast Hub",
+        ],
+        href: "/services/florida-llc",
+        ctaLabel: "View Full Florida LLC Details",
+      },
+      {
+        name: "Texas LLC — Commercial Industrial Powerhouse",
+        badge: "High Growth · Turnkey Setup",
+        summary: "Establish your firm in the #2 economy in the US with top-tier corporate status and central logistics across 25+ Amazon fulfillment centers.",
+        items: [
+          "Texas SOS Fee Included",
+          "0% Personal Income Tax",
+          "Top Corporate Prestige",
+          "Tier-1 Physical Bank Weight",
+        ],
+        href: "/services/texas-llc",
+        ctaLabel: "View Full Texas LLC Details",
+      },
     ],
     deliverables: [
       "Articles of Organization / Certificate of Formation",
-      "IRS Federal EIN Confirmation Letter",
-      "1-Year Registered Agent & US Street Address",
-      "Custom Operating Agreement & FinCEN BOI Receipt",
+      "IRS Federal EIN Confirmation Letter (Form SS-4)",
+      "1-Year Registered Agent & Commercial US Street Address",
+      "Custom Operating Agreement & Mandatory FinCEN BOI Filing",
+      "US Business Bank & Amazon Seller Central Onboarding",
+    ],
+    faqs: [
+      {
+        q: "Which state is best for my Amazon FBA business?",
+        a: "Over 70% of international sellers choose Wyoming for its member anonymity, 0% state tax, and lowest annual fees. Florida is ideal for East Coast port imports, while Texas offers unmatched physical banking prestige and central US FBA hubs.",
+      },
+      {
+        q: "Can I form a US LLC if I don't live in the United States?",
+        a: "Yes. 100% of our US LLC formations are completed remotely without any US residency, visa, travel, or Social Security Number (SSN).",
+      },
+      {
+        q: "What documents do I need to get started?",
+        a: "Only a clear scan of your valid passport, your residential address, and 2–3 preferred company name choices.",
+      },
+      {
+        q: "Will this LLC allow me to accept international payments?",
+        a: "Yes. Your US LLC + IRS EIN qualifies you for US business banking (Chase, Bank of America, Mercury, Relay, Wise, Payoneer) as well as Stripe and Amazon US payouts.",
+      },
     ],
   },
   {
@@ -496,21 +625,21 @@ export const SERVICES: ServiceItem[] = [
     badge: "#1 Non-Resident Choice",
     tagline: "Anonymous Privacy, 0% State Income Tax & Lowest Annual Fees",
     description:
-      "Over 70% of our international Amazon sellers choose Wyomingâ€”featuring member anonymity, 0% personal & corporate state income tax, strong asset protection, and fast 2â€“4 day approval.",
+      "Over 70% of our international Amazon sellers choose Wyoming—featuring member anonymity, 0% personal & corporate state income tax, strong asset protection, and fast 2-4 day approval.",
     image: "/images/srv-llc.jpg",
     metrics: [
-      { label: "Filing Speed", value: "2â€“4 Days" },
+      { label: "Filing Speed", value: "2-4 Days" },
       { label: "Income Tax", value: "0%" },
       { label: "Privacy", value: "Anonymous" },
     ],
     highlights: [
-      "Anonymous LLC â€” owner names kept off public records",
+      "Anonymous LLC — owner names kept off public records",
       "0% state personal & corporate income tax",
       "Lowest annual report fee in the USA",
-      "IRS EIN issued in 10â€“14 business days without SSN",
+      "IRS EIN issued in 10-14 business days without SSN",
     ],
     process: [
-      { step: "01", title: "Wyoming SOS Filing", detail: "Fast electronic filing with Wyoming Secretary of State (2â€“4 days)." },
+      { step: "01", title: "Wyoming SOS Filing", detail: "Fast electronic filing with Wyoming Secretary of State (2-4 days)." },
       { step: "02", title: "Registered Agent & Address", detail: "1-year Wyoming registered agent + commercial mail forwarding." },
       { step: "03", title: "EIN & Banking Pack", detail: "Non-resident IRS EIN + Operating Agreement + bank setup." },
     ],
@@ -533,7 +662,7 @@ export const SERVICES: ServiceItem[] = [
       "Ideal for Amazon sellers importing containers through PortMiami or Port Everglades into East Coast FBA centers. Includes direct Sunbiz electronic filing, state fee, EIN, and commercial address.",
     image: "/images/srv-llc.jpg",
     metrics: [
-      { label: "Filing Speed", value: "3â€“5 Days" },
+      { label: "Filing Speed", value: "3-5 Days" },
       { label: "Personal Tax", value: "0%" },
       { label: "Franchise Tax", value: "$0" },
     ],
@@ -596,29 +725,29 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Brand Approvals",
     category: "Brand & IP",
     badge: "LOA + Paid Invoices",
-    tagline: "Official Amazon Brand Approvals & Seller Central Ungating in 3â€“5 Days",
+    tagline: "Official Amazon Brand Approvals & Seller Central Ungating in 3-5 Days",
     description:
       "Get official permission to sell high-demand wholesale brands on Amazon with a genuine Letter of Authorization (LOA), real distributor proforma & paid invoices, and full Seller Central ungating.",
     image: "/images/srv-growth.jpg",
     metrics: [
-      { label: "Margins", value: "20â€“45%" },
-      { label: "Processing", value: "3â€“5 Days" },
+      { label: "Margins", value: "20-45%" },
+      { label: "Processing", value: "3-5 Days" },
       { label: "Invoices", value: "100% Real" },
     ],
     highlights: [
       "Direct Letter of Authorization (LOA) from brands",
       "100% genuine proforma & paid distributor invoices",
       "Full Seller Central category & brand ungating",
-      "20â€“30% and 20â€“45% profit margin brand tiers",
+      "20-30% and 20-45% profit margin brand tiers",
     ],
     process: [
-      { step: "01", title: "Select Margin Tier", detail: "Choose between 20â€“30% or 20â€“45% profit margin wholesale brand packages." },
+      { step: "01", title: "Select Margin Tier", detail: "Choose between 20-30% or 20-45% profit margin wholesale brand packages." },
       { step: "02", title: "LOA & Genuine Invoices", detail: "Secure official LOA and distributor invoices matching your LLC details." },
       { step: "03", title: "Seller Central Ungating", detail: "Submit documentation inside your Seller Central until fully unlocked." },
     ],
     packages: [
       {
-        name: "Package 1 â€” 20% to 30% Profit Margin",
+        name: "Package 1 — 20% to 30% Profit Margin",
         badge: "Direct Wholesaler",
         summary: "Direct wholesaler brand approvals with complete documents to start selling.",
         items: [
@@ -630,8 +759,8 @@ export const SERVICES: ServiceItem[] = [
         ],
       },
       {
-        name: "Package 2 â€” 20% to 45% Profit Margin",
-        badge: "Fast 3â€“5 Days",
+        name: "Package 2 — 20% to 45% Profit Margin",
+        badge: "Fast 3-5 Days",
         summary: "Higher-margin wholesale brand approvals for maximum ROI and catalog variety.",
         items: [
           "20% to 45% Profit Margin Brands",
@@ -654,58 +783,82 @@ export const SERVICES: ServiceItem[] = [
     title: "Trademark & Brand Registry",
     shortTitle: "Trademark & Registry",
     category: "Brand & IP",
-    badge: "USPTO Â· 2â€“3 Day Serial",
-    tagline: "USPTO Trademark Filing & Amazon Brand Registry Enrollment",
+    badge: "USPTO · 2-3 Day Serial",
+    tagline: "Amazon Trademark & Brand Registry Protection",
     description:
-      "Protect your brand name and logo legally with the USPTO through a licensed US attorney. Receive your official serial number in 2â€“3 days to unlock Amazon Brand Registry, A+ Content, and hijacker protection.",
+      "Protect your brand name and logo legally with the USPTO through a licensed US attorney. Get your official serial number in 2 to 3 days to unlock Amazon Brand Registry, A+ Content, Brand Store, and full protection against hijackers.",
     image: "/images/srv-brand.jpg",
     metrics: [
-      { label: "Serial Number", value: "2â€“3 Days" },
+      { label: "Serial Number", value: "2-3 Days" },
       { label: "Filed By", value: "US Attorney" },
       { label: "Unlocks", value: "A+ & Store" },
     ],
     highlights: [
-      "Logo Trademark & Word Trademark options",
-      "Comprehensive USPTO availability clearance check",
-      "Filed by a licensed US Trademark Attorney",
-      "Unlocks Brand Registry, A+ Content, Brand Store & Video Ads",
+      "Logo Trademark & Word Trademark USPTO filing options",
+      "Complete brand name & logo availability clearance search",
+      "Prepared and filed directly by a Licensed US Attorney",
+      "Official USPTO Serial Number delivered in 48 to 72 hours",
     ],
     process: [
-      { step: "01", title: "Availability Search", detail: "Run full USPTO clearance check on your brand name or logo mark." },
-      { step: "02", title: "Attorney Filing", detail: "Licensed US attorney prepares and files your USPTO application." },
-      { step: "03", title: "Serial Number in 2â€“3 Days", detail: "Receive your official USPTO serial number immediately." },
-      { step: "04", title: "Brand Registry Enrollment", detail: "Verify ownership in Amazon Brand Registry and unlock A+ Content & IP protection." },
+      { step: "01", title: "Name & Logo Search", detail: "We check the USPTO database to make sure your name or logo is available and safe to register." },
+      { step: "02", title: "USPTO Application Filing", detail: "Our licensed US attorney files your official application directly with the US government." },
+      { step: "03", title: "Serial Number in 2-3 Days", detail: "You receive your official USPTO serial number within 48 to 72 hours." },
+      { step: "04", title: "Amazon Brand Registry", detail: "We enroll your serial number on Amazon to activate Brand Registry, A+ Content & listing protection." },
     ],
     packages: [
       {
         name: "Logo Trademark",
-        badge: "Design Mark",
-        summary: "Protect your unique brand logo design or symbol on products and packaging.",
+        badge: "Logo Protection · 2-3 Days Serial",
+        summary: "Best if your brand uses a unique logo design or symbol that you want to protect on your products and packaging.",
         items: [
-          "Official USPTO Trademark Registration",
+          "Official US Trademark Registration (USPTO)",
           "Complete Logo Availability Check",
           "Filed by a Licensed US Attorney",
-          "Serial Number Ready in 2â€“3 Days",
+          "Serial Number Ready in 2 to 3 Days",
+          "Fast Amazon Brand Registry Approval",
           "Unlocks A+ Content & Brand Store",
+          "Protects Your Listings from Fake Sellers",
         ],
       },
       {
         name: "Word Trademark",
-        badge: "Most Popular",
-        summary: "Strongest legal protection securing your actual brand name words in any style.",
+        badge: "Most Popular · Full Brand Protection",
+        summary: "Strongest protection by securing your actual brand name words—even if you change your logo design in the future.",
         items: [
-          "Official USPTO Trademark Registration",
+          "Official US Trademark Registration (USPTO)",
           "Complete Brand Name Availability Check",
           "Filed by a Licensed US Attorney",
-          "Serial Number Ready in 2â€“3 Days",
+          "Serial Number Ready in 2 to 3 Days",
+          "Fast Amazon Brand Registry Approval",
+          "No One Else Can Use Your Brand Name",
+          "Unlocks A+ Content, Store & Video Ads",
           "Full Protection Against Copycats & Hijackers",
         ],
       },
     ],
     deliverables: [
-      "Official USPTO filing receipt & serial number",
+      "Official USPTO filing receipt & 2-3 day serial number",
       "Licensed US Attorney representation",
-      "Amazon Brand Registry enrollment support",
+      "Full USPTO clearance search report",
+      "Amazon Brand Registry enrollment & activation",
+    ],
+    faqs: [
+      {
+        q: "What is the difference between a Logo Trademark and a Word Trademark?",
+        a: "A Logo Trademark protects your specific graphic logo design, while a Word Trademark protects the actual brand name words in any font or style—giving you the strongest legal protection even if you redesign your logo later.",
+      },
+      {
+        q: "Can I get Amazon Brand Registry before final trademark approval?",
+        a: "Yes. Amazon Brand Registry accepts your official pending USPTO Serial Number, which we deliver within 2 to 3 days of filing.",
+      },
+      {
+        q: "What does Amazon Brand Registry give me?",
+        a: "It unlocks A+ Content (EBC), Amazon Brand Storefront, Sponsored Brands & Video Ads, and automated IP protection tools to remove hijackers and counterfeit sellers.",
+      },
+      {
+        q: "Are the government and attorney fees included in the package?",
+        a: "Yes, our licensed US attorney filing, clearance search, and Brand Registry enrollment guidance are handled end-to-end with transparent pricing.",
+      },
     ],
   },
 ];
@@ -748,11 +901,11 @@ export const TESTIMONIALS = [
 export const FAQS = [
   {
     q: "What is Amazon FBA and how do you help with it?",
-    a: "FBA (Fulfillment by Amazon) means Amazon stores, packs, and ships your products. We handle the entire FBA setupâ€”from brand approvals, product sourcing, and prep-center labeling to Send-to-Amazon shipment creation and daily inventory management.",
+    a: "FBA (Fulfillment by Amazon) means Amazon stores, packs, and ships your products. We handle the entire FBA setup—from brand approvals, product sourcing, and prep-center labeling to Send-to-Amazon shipment creation and daily inventory management.",
   },
   {
     q: "How long does it take to launch a new Amazon store?",
-    a: "A fully optimized Amazon store with verified Seller Central, listings, A+ content, and PPC campaigns can be launched in 2â€“4 weeks. Wholesale brand approvals typically process in 3â€“5 business days.",
+    a: "A fully optimized Amazon store with verified Seller Central, listings, A+ content, and PPC campaigns can be launched in 2-4 weeks. Wholesale brand approvals typically process in 3-5 business days.",
   },
   {
     q: "Can I form a US LLC and open US bank accounts without visiting the USA?",
@@ -764,11 +917,12 @@ export const FAQS = [
   },
   {
     q: "How fast can I get Amazon Brand Registry via USPTO Trademark?",
-    a: "Our licensed US attorney files your Logo or Word Trademark with the USPTO and delivers your official serial number in 2â€“3 days, allowing immediate Amazon Brand Registry enrollment.",
+    a: "Our licensed US attorney files your Logo or Word Trademark with the USPTO and delivers your official serial number in 2-3 days, allowing immediate Amazon Brand Registry enrollment.",
   },
   {
     q: "What marketplaces do you support?",
-    a: "We operate across all major Amazon marketplacesâ€”USA, UK, Germany, Netherlands, Canada, and UAEâ€”handling everything from wholesale FBA to full Private Label scaling.",
+    a: "We operate across all major Amazon marketplaces—USA, UK, Germany, Netherlands, Canada, and UAE—handling everything from wholesale FBA to full Private Label scaling.",
   },
 ];
+
 

@@ -30,26 +30,38 @@ const FLAGSHIP_SLUGS = [
   "trademark-brand-registry",
 ];
 
-const CARD_OVERRIDES: Record<string, { title: string; badge: string; desc?: string }> = {
+const CARD_OVERRIDES: Record<
+  string,
+  { title: string; badge: string; desc?: string; image?: string }
+> = {
   "payoneer-wallet": {
     title: "Bank Account Creation",
     badge: "Payoneer · Wise · Airwallex · Stripe",
     desc: "Verified global digital wallets and payout accounts—Payoneer, Wise, Airwallex, and Stripe—audited for Amazon Seller Central compliance.",
+    image: "/images/srv-banking.jpg",
   },
   "chase-bank": {
     title: "Physical Bank",
     badge: "Chase · Bank of America",
     desc: "100% remote Tier-1 US physical business banking (Chase Bank & Bank of America) with high wire limits, corporate cards, and zero rolling reserves.",
+    image: "/images/srv-banking.jpg",
   },
   "llc-formation": {
     title: "LLC Formation",
     badge: "Wyoming · Florida · Texas",
     desc: "Complete 100% online US LLC formation with state filing, IRS EIN, 1-year Registered Agent, commercial US address, and FinCEN BOI filing.",
+    image: "/images/srv-llc.jpg",
   },
   "amazon-wholesale-fba": {
     title: "Account Management",
     badge: "Wholesale · Private Label · PPC",
     desc: "Full-service Amazon Wholesale FBA and Private Label management—brand approvals, sourcing, A+ Content & EBC, PPC ads, and daily store operations.",
+    image: "/images/srv-growth.jpg",
+  },
+  "brand-approvals": {
+    title: "Brand Approval",
+    badge: "LOA + Paid Invoices",
+    image: "/images/srv-brand.jpg",
   },
 };
 
@@ -167,6 +179,7 @@ export function FullCatalogAndProof({
                 const displayTitle = ov?.title ?? srv.title;
                 const displayBadge = ov?.badge ?? srv.badge;
                 const displayDesc = ov?.desc ?? srv.description;
+                const displayImage = ov?.image ?? srv.image;
                 return (
                   <div
                     key={srv.slug}
@@ -178,7 +191,7 @@ export function FullCatalogAndProof({
                       className="block relative aspect-[16/9] overflow-hidden bg-white border-b border-[#161615]/10"
                     >
                       <img
-                        src={srv.image}
+                        src={displayImage}
                         alt={displayTitle}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
